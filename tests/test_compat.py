@@ -82,3 +82,11 @@ def test_small_rewrites():
     assert translate("set bg_rgb=[1, 1, 1]") == ["bg_color [1, 1, 1]"]
     assert translate("hide (name H*)") == ["hide everything, (name H*)"]
     assert translate("select g, resi 469:477") == ["select g, resi 469-477"]
+
+
+def test_around_in_first_argument_keeps_the_command():
+    assert translate("orient byres resi 35 around 6") == \
+        ["orient byres ((all within 6 of (resi 35)) and not (resi 35))"]
+    assert translate("zoom resi 35 around 4, 2") == ["zoom ((all within 4 of (resi 35)) and not (resi 35)), 2"]
+    assert translate("show sticks, resi 35 around 4") == \
+        ["show sticks, ((all within 4 of (resi 35)) and not (resi 35))"]

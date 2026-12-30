@@ -208,7 +208,8 @@ def translate(line):
     out = re.sub(r"\bgr[ae]y(\d\d)\b", _gray_hex, code.strip())      # gray00 to gray99 as hex
     out = re.sub(r"\bgrey\b", "gray", out)
     out = re.sub(r"\b(resi?\.?\s+\d+):(\d+)\b", r"\1-\2", out)       # old range syntax 10:20
-    return [rewrite_around(out)]
+    head, sep, tail = out.partition(name)                              # keep the command word out of the operand
+    return [head + sep + rewrite_around(tail)]
 
 
 def join_continuations(script):

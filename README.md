@@ -14,7 +14,9 @@
 | Picking an atom with the mouse | A click has no effect in the widget | Works. `view.picked()` and `view.last_pick` return the result |
 | PyMOL idioms that Patinae lacks | Error | `view.run()` and `%%patinae` translate some and name the rest |
 
-![Carved 2Fo-Fc density around residues 30 to 40 of lysozyme 193L, rendered in a notebook cell](images/carvedDensity.png)
+![Carved 2Fo-Fc density around residues 30 to 40 of lysozyme 193L, rotating in a JupyterLab cell](images/rotateDensity.gif)
+
+*Carved 2Fo-Fc density from an MTZ file, in a JupyterLab cell. The two cells shown are all the code that is needed.*
 
 ## Status
 
@@ -73,6 +75,21 @@ orient resi 99
 """)
 view.snapshot("resi99.png", width=1200, height=900)
 ```
+
+Redraw the mesh at other contour levels with `view.mesh`:
+
+```python
+for level in (0.6, 1.0, 1.5, 2.0, 3.0):
+    view.mesh("model_map", level)
+```
+
+![The same density at contour levels from 0.6 to 3.0 sigma](images/contourLevels.gif)
+
+Pick a residue with the mouse and use it from Python. The selection is named `sele`:
+
+![A click on Glu35 is reported by view.last_pick, and the picked residue is then colored magenta](images/picking.gif)
+
+In the live viewer, Patinae also marks the picked residue. Those markers are not part of an exported PNG.
 
 The cell magic takes PyMOL command language:
 
@@ -166,6 +183,10 @@ To repeat the snippet survey:
 python tools/snippet_survey.py ../pymolsnips/jupyterclippingspymolsnips 193l.pdb results.json
 python tools/snippet_report.py results.json docs/snippetCompatibility.org
 ```
+
+## About the animations
+
+The GIFs were recorded in JupyterLab in headless Chrome. A headless browser cannot capture a WebGPU canvas, so each frame is a screenshot of the notebook with the image from `view.screenshot()` placed in the viewer's rectangle. The pictures of the molecule are Patinae's own output.
 
 ## License
 
