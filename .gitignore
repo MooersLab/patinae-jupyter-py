@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+193l.pdb
+.coverage
+build/
+dist/
+.ipynb_checkpoints/
+.pytest_cache/
+*.ccp4
+*.mtz
+*.prs
+.DS_Store
